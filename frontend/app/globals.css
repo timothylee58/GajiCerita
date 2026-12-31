@@ -1,0 +1,119 @@
+:root {
+  --ink: #172033;
+  --muted: #3d4b63;
+  --paper: #eef3f8;
+  --sheet: #fbfcfe;
+  --line: #c5d4e6;
+  --red: #7a1f1f;
+  --green: #14523a;
+  --review: #6b4108;
+  --info: #24344d;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+::selection { background: #d5e4f7; color: var(--ink); }
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+input, select, button { font: inherit; color: inherit; caret-color: var(--ink); }
+button { cursor: pointer; }
+.shell { border-left: 12px solid var(--red); min-height: 100vh; }
+.mast {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-end;
+  padding: 1.5rem 1.5rem 0.5rem;
+}
+h1 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.4rem); letter-spacing: -0.03em; line-height: 0.95; font-weight: 700; }
+.lede { margin: 0.6rem 0 0; max-width: 38rem; color: var(--muted); }
+.lang { display: flex; gap: 0.25rem; }
+.lang button, .text-button, .primary {
+  border: 1px solid var(--ink);
+  background: transparent;
+  padding: 0.35rem 0.7rem;
+}
+.lang button[aria-pressed="true"], .primary { background: var(--ink); color: white; }
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(18rem, 26rem) minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 1rem 1.5rem 2.5rem;
+}
+.field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 0.8rem; }
+.field span, .check span { font-size: 0.92rem; }
+input, select {
+  background: white;
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.5rem;
+}
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.shift {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr 5rem;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+.check { display: flex; gap: 0.5rem; align-items: flex-start; margin: 0.4rem 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.examples { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.8rem; }
+.examples button { border: 0; border-bottom: 1px solid var(--ink); background: transparent; padding: 0; }
+.work {
+  background-color: var(--sheet);
+  background-image: repeating-linear-gradient(to bottom, transparent, transparent 31px, #d7e3f2 32px);
+  padding: 1rem 1.1rem 1.4rem;
+  min-height: 24rem;
+}
+.work h2 { margin: 0 0 0.8rem; font-size: 1.35rem; }
+.figure { font-variant-numeric: tabular-nums; }
+.total {
+  margin-top: 1rem;
+  padding-top: 0.2rem;
+  border-bottom: 3px double var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+.total.draw { animation: rule 420ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes rule { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.sure { color: var(--green); }
+.review { color: var(--review); }
+.line { display: grid; grid-template-columns: 1fr auto; gap: 0.8rem; padding: 0.35rem 0; }
+.line p { margin: 0; }
+.tag { font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.note, .error {
+  margin: 0.7rem 0;
+  padding: 0.55rem 0.7rem;
+  background: white;
+  border: 1px solid var(--line);
+}
+.error { border-color: var(--red); color: var(--red); }
+details { margin: 0.8rem 0; }
+.handbook { margin-top: 1.5rem; max-width: 68ch; }
+.handbook h3 { margin: 1.2rem 0 0.3rem; }
+.meta { color: var(--muted); font-size: 0.88rem; }
+.foot { padding: 0 1.5rem 2rem; color: var(--muted); max-width: 70ch; }
+@media (max-width: 860px) {
+  .shell { border-left: 0; border-top: 8px solid var(--red); }
+  .workspace, .mast { display: block; }
+  .shift { grid-template-columns: 1fr; }
+  .lang { margin-top: 0.8rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .total.draw { animation: none; }
+}
+@media print {
+  .form-col, .lang, .examples, .actions { display: none; }
+  .shell { border: 0; }
+  .workspace { display: block; padding: 0; }
+}
